@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Notes</h1>
+    <input id="search" type="search" placeholder="Search notes…" aria-label="Search notes" />
+  </header>
+
+  <main class="container">
+    <form id="note-form" class="note-form" autocomplete="off">
+      <input id="note-title" type="text" placeholder="Title" maxlength="100" />
+      <textarea id="note-body" placeholder="Write a note…" rows="3"></textarea>
+      <div class="form-actions">
+        <button type="button" id="cancel-edit" class="btn ghost" hidden>Cancel</button>
+        <button type="submit" id="save-btn" class="btn primary">Add note</button>
+      </div>
+    </form>
+
+    <p id="empty-state" class="empty" hidden>No notes yet. Write your first one above.</p>
+    <section id="notes" class="notes-grid" aria-live="polite"></section>
+  </main>
+
+  <template id="note-template">
+    <article class="note">
+      <h2 class="note-title"></h2>
+      <p class="note-body"></p>
+      <footer class="note-footer">
+        <time class="note-date"></time>
+        <div class="note-actions">
+          <button class="icon-btn pin" title="Pin">📌</button>
+          <button class="icon-btn edit" title="Edit">✏️</button>
+          <button class="icon-btn delete" title="Delete">🗑️</button>
+        </div>
+      </footer>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
